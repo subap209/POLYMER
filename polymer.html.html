@@ -1,0 +1,1253 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hóa Học 12 — Đề Kiểm Tra Chương 4: Polymer &amp; Vật Liệu Polymer (Mã đề P401)</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    .chem sub { font-size: 0.72em; line-height: 0; position: relative; vertical-align: baseline; bottom: -0.22em; }
+    .chem sup { font-size: 0.72em; line-height: 0; position: relative; vertical-align: baseline; top: -0.42em; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+  <!-- Top Navigation -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-cyan-600 text-white flex items-center justify-center shrink-0 shadow-sm">
+          <i data-lucide="flask-conical" class="w-5 h-5"></i>
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-sm sm:text-base font-bold text-slate-900 truncate">Hóa Học 12 • Chương 4: Polymer</h1>
+          <p class="text-xs text-slate-500 truncate">Mã đề P401 • Giao bài &amp; Đánh giá trực tuyến</p>
+        </div>
+      </div>
+
+      <nav class="flex items-center gap-1 sm:gap-2 bg-slate-100 p-1 rounded-xl shrink-0" aria-label="Chế độ xem">
+        <button type="button" data-tab="student" class="tab-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5 bg-white text-indigo-700 shadow-sm">
+          <i data-lucide="pen-tool" class="w-4 h-4"></i>
+          <span>Làm bài</span>
+        </button>
+        <button type="button" data-tab="teacher" class="tab-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5 text-slate-600 hover:text-slate-900">
+          <i data-lucide="bar-chart-3" class="w-4 h-4"></i>
+          <span>Giáo viên</span>
+          <span id="navSubmissionCount" class="ml-0.5 px-1.5 py-0.5 text-[11px] rounded-full bg-indigo-100 text-indigo-700 font-bold">0</span>
+        </button>
+        <button type="button" data-tab="sheets" class="tab-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5 text-slate-600 hover:text-slate-900">
+          <i data-lucide="sheet" class="w-4 h-4"></i>
+          <span class="hidden sm:inline">Google Sheets</span>
+          <span id="sheetStatusDot" class="w-2 h-2 rounded-full bg-amber-400" title="Chưa kết nối URL Apps Script (đang lưu cục bộ)"></span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm pointer-events-none"></div>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6">
+
+    <!-- ==================== TAB 1: STUDENT EXAM ==================== -->
+    <section id="view-student" class="space-y-6">
+
+      <!-- Start Screen -->
+      <div id="studentStartCard" class="max-w-2xl mx-auto bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="bg-gradient-to-r from-indigo-600 via-blue-600 to-cyan-600 px-6 py-7 text-white">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-xs font-semibold mb-3">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+            <span>Đề luyện tập THPT • Chuẩn cấu trúc 2025</span>
+          </div>
+          <h2 class="text-xl sm:text-2xl font-bold leading-snug">CHƯƠNG 4: ĐẠI CƯƠNG POLYMER VÀ VẬT LIỆU POLYMER</h2>
+          <p class="text-indigo-100 text-sm mt-1.5">Mã đề: P401 • Thời gian làm bài: 50 phút • Tổng điểm: 10,0</p>
+        </div>
+
+        <div class="p-6 space-y-5">
+          <div class="grid grid-cols-3 gap-3 text-center">
+            <div class="bg-slate-50 rounded-xl p-3 border border-slate-200/80">
+              <div class="text-lg font-bold text-indigo-700">18 câu</div>
+              <div class="text-xs text-slate-500 mt-0.5">Phần I (4,5 đ)</div>
+            </div>
+            <div class="bg-slate-50 rounded-xl p-3 border border-slate-200/80">
+              <div class="text-lg font-bold text-cyan-700">4 câu (16 ý)</div>
+              <div class="text-xs text-slate-500 mt-0.5">Phần II Đ/S (4,0 đ)</div>
+            </div>
+            <div class="bg-slate-50 rounded-xl p-3 border border-slate-200/80">
+              <div class="text-lg font-bold text-emerald-700">6 câu</div>
+              <div class="text-xs text-slate-500 mt-0.5">Phần III Ngắn (1,5 đ)</div>
+            </div>
+          </div>
+
+          <div class="bg-blue-50/70 border border-blue-200 rounded-xl p-3.5 text-xs sm:text-sm text-blue-900 flex items-start gap-2.5">
+            <i data-lucide="info" class="w-4 h-4 text-blue-600 shrink-0 mt-0.5"></i>
+            <div>
+              <strong>Cho biết nguyên tử khối:</strong> H = 1; C = 12; N = 14; O = 16; Cl = 35,5. Kết quả sau khi nộp sẽ được chấm tự động và đồng bộ lên bảng điểm của giáo viên.
+            </div>
+          </div>
+
+          <form id="startExamForm" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="inputStudentName" class="block text-sm font-semibold text-slate-700 mb-1">Họ và tên học sinh <span class="text-rose-500">*</span></label>
+                <input id="inputStudentName" type="text" required placeholder="VD: Nguyễn Minh Anh" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none text-sm" />
+              </div>
+              <div>
+                <label for="inputStudentId" class="block text-sm font-semibold text-slate-700 mb-1">Lớp / Số báo danh <span class="text-rose-500">*</span></label>
+                <input id="inputStudentId" type="text" required placeholder="VD: 12A1 - SBD 024" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none text-sm" />
+              </div>
+            </div>
+            <button type="submit" class="w-full py-3 px-5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm sm:text-base shadow-sm transition-colors flex items-center justify-center gap-2">
+              <i data-lucide="play" class="w-4 h-4"></i>
+              <span>Bắt đầu làm bài (50 phút)</span>
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Active Exam & Review Layout -->
+      <div id="studentExamWorkspace" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+        <!-- Left / Main Questions Column -->
+        <div class="lg:col-span-8 space-y-6">
+
+          <!-- Result Banner (Visible after submit) -->
+          <div id="resultSummaryBanner" class="hidden bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-gradient-to-r from-emerald-50 via-teal-50 to-cyan-50 border-b border-slate-200">
+              <div>
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold mb-2">
+                  <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
+                  Đã nộp bài thành công
+                </span>
+                <h2 class="text-xl font-bold text-slate-900" id="resultStudentLabel">—</h2>
+                <p class="text-xs sm:text-sm text-slate-600 mt-0.5" id="resultMetaLabel">—</p>
+              </div>
+              <div class="text-left sm:text-right shrink-0">
+                <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">Tổng điểm</div>
+                <div class="text-4xl font-extrabold text-indigo-700" id="resultTotalScore">0,00</div>
+                <div class="text-xs text-slate-500">trên thang 10,00</div>
+              </div>
+            </div>
+            <div class="p-4 sm:p-5 grid grid-cols-3 gap-3 text-center bg-white">
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70">
+                <div class="text-xs text-slate-500">Phần I (Trắc nghiệm)</div>
+                <div class="text-base sm:text-lg font-bold text-slate-900 mt-0.5" id="resultP1Score">0,00 / 4,50</div>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70">
+                <div class="text-xs text-slate-500">Phần II (Đúng – Sai)</div>
+                <div class="text-base sm:text-lg font-bold text-slate-900 mt-0.5" id="resultP2Score">0,00 / 4,00</div>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70">
+                <div class="text-xs text-slate-500">Phần III (Trả lời ngắn)</div>
+                <div class="text-base sm:text-lg font-bold text-slate-900 mt-0.5" id="resultP3Score">0,00 / 1,50</div>
+              </div>
+            </div>
+            <div class="px-5 pb-5 flex flex-wrap items-center justify-between gap-3">
+              <p class="text-xs text-slate-500" id="resultSyncNote">Kết quả đã được lưu vào bảng điểm.</p>
+              <button type="button" id="btnRetakeExam" class="px-4 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs sm:text-sm font-semibold transition-colors flex items-center gap-1.5">
+                <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                <span>Xóa kết quả &amp; Làm lại</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Atomic Mass Note -->
+          <div class="bg-white rounded-xl border border-slate-200 px-4 py-3 text-xs sm:text-sm text-slate-600 flex items-center justify-between gap-3">
+            <span><strong>Nguyên tử khối:</strong> H = 1; C = 12; N = 14; O = 16; Cl = 35,5.</span>
+            <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 shrink-0">Mã đề: P401</span>
+          </div>
+
+          <!-- Part I -->
+          <div class="space-y-4">
+            <div class="bg-indigo-50 border border-indigo-200 rounded-xl px-4 py-3">
+              <h3 class="text-sm sm:text-base font-bold text-indigo-900">PHẦN I. CÂU TRẮC NGHIỆM NHIỀU PHƯƠNG ÁN LỰA CHỌN</h3>
+              <p class="text-xs text-indigo-700 mt-0.5">Từ Câu 1 đến Câu 18. Mỗi câu chọn một phương án đúng nhất (0,25 điểm/câu).</p>
+            </div>
+            <div id="part1Container" class="space-y-4"></div>
+          </div>
+
+          <!-- Part II -->
+          <div class="space-y-4">
+            <div class="bg-cyan-50 border border-cyan-200 rounded-xl px-4 py-3">
+              <h3 class="text-sm sm:text-base font-bold text-cyan-900">PHẦN II. CÂU TRẮC NGHIỆM ĐÚNG – SAI</h3>
+              <p class="text-xs text-cyan-700 mt-0.5">Từ Câu 1 đến Câu 4. Trong mỗi ý a), b), c), d), chọn Đúng hoặc Sai (Đúng 1 ý: 0,1đ • 2 ý: 0,25đ • 3 ý: 0,5đ • 4 ý: 1,0đ).</p>
+            </div>
+            <div id="part2Container" class="space-y-4"></div>
+          </div>
+
+          <!-- Part III -->
+          <div class="space-y-4">
+            <div class="bg-emerald-50 border border-emerald-200 rounded-xl px-4 py-3">
+              <h3 class="text-sm sm:text-base font-bold text-emerald-900">PHẦN III. CÂU TRẮC NGHIỆM TRẢ LỜI NGẮN</h3>
+              <p class="text-xs text-emerald-700 mt-0.5">Từ Câu 1 đến Câu 6. Ghi kết quả dưới dạng số (nếu cần, làm tròn đến hàng phần trăm; 0,25 điểm/câu).</p>
+            </div>
+            <div id="part3Container" class="space-y-4"></div>
+          </div>
+        </div>
+
+        <!-- Right Sticky Sidebar: Timer & Navigator -->
+        <aside class="lg:col-span-4 lg:sticky lg:top-20 space-y-4">
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4">
+            <div class="flex items-center justify-between">
+              <div>
+                <div class="text-xs text-slate-500 font-medium">Thí sinh</div>
+                <div class="text-sm font-bold text-slate-900" id="sidebarStudentName">—</div>
+                <div class="text-xs text-slate-500" id="sidebarStudentId">—</div>
+              </div>
+              <div class="text-right">
+                <div class="text-xs text-slate-500 font-medium">Thời gian còn lại</div>
+                <div id="examTimer" class="text-2xl font-extrabold tabular-nums text-indigo-700">50:00</div>
+              </div>
+            </div>
+
+            <div class="border-t border-slate-100 pt-3">
+              <div class="flex items-center justify-between text-xs text-slate-600 mb-2">
+                <span>Tiến độ hoàn thành</span>
+                <span class="font-bold text-slate-900" id="progressCounter">0 / 28 câu</span>
+              </div>
+              <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                <div id="progressBar" class="h-full bg-indigo-600 transition-all duration-300" style="width: 0%"></div>
+              </div>
+            </div>
+
+            <!-- Question Grid -->
+            <div class="space-y-3 pt-1">
+              <div>
+                <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Phần I (1–18)</div>
+                <div id="navGridP1" class="grid grid-cols-6 gap-1.5"></div>
+              </div>
+              <div>
+                <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Phần II (1–4)</div>
+                <div id="navGridP2" class="grid grid-cols-4 gap-1.5"></div>
+              </div>
+              <div>
+                <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Phần III (1–6)</div>
+                <div id="navGridP3" class="grid grid-cols-6 gap-1.5"></div>
+              </div>
+            </div>
+
+            <div class="pt-2 flex flex-col gap-2">
+              <button type="button" id="btnSubmitExam" class="w-full py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm shadow-sm transition-colors flex items-center justify-center gap-2">
+                <i data-lucide="send" class="w-4 h-4"></i>
+                <span>Nộp bài &amp; Chấm điểm</span>
+              </button>
+              <button type="button" id="btnResetDraft" class="w-full py-2 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium text-xs transition-colors flex items-center justify-center gap-1.5">
+                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                <span>Hủy bài làm hiện tại</span>
+              </button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: TEACHER DASHBOARD ==================== -->
+    <section id="view-teacher" class="hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-xl font-bold text-slate-900">Bảng đánh giá kết quả học sinh</h2>
+          <p class="text-sm text-slate-500">Theo dõi điểm số, phân tích từng phần và quản lý lượt làm lại (đồng bộ Google Sheets).</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" id="btnSyncFromSheet" class="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-sm">
+            <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+            <span>Đồng bộ từ Sheet</span>
+          </button>
+          <button type="button" id="btnExportCsv" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-sm">
+            <i data-lucide="download" class="w-4 h-4"></i>
+            <span>Xuất CSV</span>
+          </button>
+          <button type="button" id="btnClearAllResults" class="px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 text-xs sm:text-sm font-semibold flex items-center gap-1.5">
+            <i data-lucide="trash-2" class="w-4 h-4"></i>
+            <span>Xóa tất cả</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- KPI Cards -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+          <div class="text-xs font-medium text-slate-500">Tổng số bài nộp</div>
+          <div class="text-2xl font-extrabold text-slate-900 mt-1" id="kpiCount">0</div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+          <div class="text-xs font-medium text-slate-500">Điểm trung bình</div>
+          <div class="text-2xl font-extrabold text-indigo-700 mt-1" id="kpiAvg">0,00</div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+          <div class="text-xs font-medium text-slate-500">Điểm cao nhất</div>
+          <div class="text-2xl font-extrabold text-emerald-600 mt-1" id="kpiMax">0,00</div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+          <div class="text-xs font-medium text-slate-500">Tỷ lệ đạt (≥ 5,0)</div>
+          <div class="text-2xl font-extrabold text-cyan-700 mt-1" id="kpiPassRate">0%</div>
+        </div>
+      </div>
+
+      <!-- Charts -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+          <h3 class="text-sm font-bold text-slate-900 mb-3">Phổ điểm học sinh</h3>
+          <div class="relative h-64">
+            <canvas id="scoreDistChart"></canvas>
+          </div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+          <h3 class="text-sm font-bold text-slate-900 mb-3">Điểm trung bình theo từng phần (%)</h3>
+          <div class="relative h-64">
+            <canvas id="partAvgChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Table -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="p-4 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <h3 class="text-sm font-bold text-slate-900">Danh sách bài nộp chi tiết</h3>
+          <div class="relative w-full sm:w-64">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+            <input id="teacherSearchInput" type="text" placeholder="Tìm tên hoặc lớp/SBD..." class="w-full pl-9 pr-3 py-1.5 rounded-xl border border-slate-300 text-xs sm:text-sm focus:ring-2 focus:ring-indigo-500 outline-none" />
+          </div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead class="bg-slate-50 text-slate-600 font-semibold border-b border-slate-200">
+              <tr>
+                <th class="py-3 px-4">Học sinh</th>
+                <th class="py-3 px-4">Lớp / SBD</th>
+                <th class="py-3 px-4">Thời gian nộp</th>
+                <th class="py-3 px-4 text-center">Phần I</th>
+                <th class="py-3 px-4 text-center">Phần II</th>
+                <th class="py-3 px-4 text-center">Phần III</th>
+                <th class="py-3 px-4 text-center">Tổng điểm</th>
+                <th class="py-3 px-4 text-right">Thao tác</th>
+              </tr>
+            </thead>
+            <tbody id="teacherTableBody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: GOOGLE SHEETS SETUP ==================== -->
+    <section id="view-sheets" class="hidden max-w-4xl mx-auto space-y-6">
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+        <div class="flex items-start gap-3">
+          <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+            <i data-lucide="database" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">Kết nối Google Sheets (Apps Script Web App)</h2>
+            <p class="text-sm text-slate-600 mt-0.5">Dán URL Web App từ Google Apps Script để tự động lưu bài nộp của học sinh vào Google Sheet, đọc bảng điểm online và cho phép xóa bài để làm lại.</p>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <label for="appsScriptUrlInput" class="block text-sm font-semibold text-slate-700">Google Apps Script Web App URL</label>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input id="appsScriptUrlInput" type="url" placeholder="https://script.google.com/macros/s/.../exec" class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-emerald-500 outline-none" />
+            <button type="button" id="btnSaveSheetUrl" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm shrink-0 transition-colors">
+              Lưu kết nối
+            </button>
+          </div>
+          <p id="sheetConnectionBanner" class="text-xs text-slate-500">Hiện đang lưu cục bộ trên trình duyệt (chưa gắn URL Google Apps Script).</p>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+        <div class="flex items-center justify-between gap-3">
+          <h3 class="text-base font-bold text-slate-900">Mã nguồn Google Apps Script (sao chép dán vào Google Sheet)</h3>
+          <button type="button" id="btnCopyAppsScript" class="px-3.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold flex items-center gap-1.5">
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+            <span>Sao chép mã</span>
+          </button>
+        </div>
+        <ol class="list-decimal list-inside text-xs sm:text-sm text-slate-600 space-y-1">
+          <li>Mở Google Sheet mới → Chọn <strong>Tiện ích mở rộng (Extensions)</strong> → <strong>Apps Script</strong>.</li>
+          <li>Xóa mã mặc định và dán đoạn mã dưới đây vào, sau đó nhấn <strong>Lưu</strong>.</li>
+          <li>Nhấn <strong>Triển khai (Deploy)</strong> → <strong>Tùy chọn triển khai mới (New deployment)</strong> → Chọn loại <strong>Ứng dụng web (Web app)</strong>.</li>
+          <li>Ở mục <em>Ai có quyền truy cập</em> chọn <strong>Bất kỳ ai (Anyone)</strong> → Nhấn Triển khai và dán URL nhận được vào ô phía trên.</li>
+        </ol>
+        <pre id="appsScriptCodeBlock" class="bg-slate-900 text-slate-100 rounded-xl p-4 text-xs overflow-x-auto leading-relaxed"><code>const SHEET_NAME = "KetQua";
+
+function getSheet() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let sheet = ss.getSheetByName(SHEET_NAME);
+  if (!sheet) {
+    sheet = ss.insertSheet(SHEET_NAME);
+    sheet.appendRow(["ID", "ThoiGianNop", "HoTen", "LopSBD", "MaDe", "ThoiGianLam", "DiemP1", "DiemP2", "DiemP3", "TongDiem", "ChiTietJSON"]);
+  }
+  return sheet;
+}
+
+function doGet(e) {
+  const sheet = getSheet();
+  const rows = sheet.getDataRange().getValues();
+  const data = rows.slice(1).map(r => ({
+    id: r[0], submittedAt: r[1], name: r[2], studentId: r[3], examCode: r[4],
+    durationText: r[5], p1Score: Number(r[6]), p2Score: Number(r[7]), p3Score: Number(r[8]),
+    totalScore: Number(r[9]), details: r[10] ? JSON.parse(r[10]) : null
+  }));
+  return ContentService.createTextOutput(JSON.stringify({ status: "ok", data }))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+function doPost(e) {
+  const sheet = getSheet();
+  const body = JSON.parse(e.postData.contents);
+  if (body.action === "submit") {
+    const d = body.record;
+    sheet.appendRow([d.id, d.submittedAt, d.name, d.studentId, d.examCode, d.durationText, d.p1Score, d.p2Score, d.p3Score, d.totalScore, JSON.stringify(d.details || {})]);
+    return ContentService.createTextOutput(JSON.stringify({ status: "saved" })).setMimeType(ContentService.MimeType.JSON);
+  }
+  if (body.action === "delete") {
+    const rows = sheet.getDataRange().getValues();
+    for (let i = rows.length - 1; i >= 1; i--) {
+      if (body.id === "ALL" || String(rows[i][0]) === String(body.id)) {
+        sheet.deleteRow(i + 1);
+      }
+    }
+    return ContentService.createTextOutput(JSON.stringify({ status: "deleted" })).setMimeType(ContentService.MimeType.JSON);
+  }
+  return ContentService.createTextOutput(JSON.stringify({ status: "unknown_action" })).setMimeType(ContentService.MimeType.JSON);
+}</code></pre>
+      </div>
+    </section>
+  </main>
+
+  <!-- Generic Confirmation / Detail Modal -->
+  <div id="appModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full shadow-xl border border-slate-200 overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between">
+        <h3 id="modalTitle" class="text-base font-bold text-slate-900">Xác nhận</h3>
+        <button type="button" id="modalCloseBtn" class="p-1 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div id="modalBody" class="p-5 text-sm text-slate-700 max-h-[70vh] overflow-y-auto"></div>
+      <div id="modalFooter" class="px-5 py-3.5 bg-slate-50 border-t border-slate-200 flex items-center justify-end gap-2"></div>
+    </div>
+  </div>
+
+  <script>
+    // ==================== EXAM DATA (MÃ ĐỀ P401) ====================
+    const PART1_QUESTIONS = [
+      { id: 1, q: "Monomer dùng để điều chế poly(vinyl chloride) (PVC) là", opts: { A: "CH<sub>2</sub>=CH<sub>2</sub>.", B: "CH<sub>2</sub>=CH–CH<sub>3</sub>.", C: "CH<sub>2</sub>=CHCl.", D: "CH<sub>2</sub>=CH–C<sub>6</sub>H<sub>5</sub>." }, ans: "C", exp: "Vinyl chloride (CH<sub>2</sub>=CHCl) trùng hợp tạo poly(vinyl chloride) (PVC)." },
+      { id: 2, q: "Polymer có mắt xích [–CH<sub>2</sub>–C(CH<sub>3</sub>)(COOCH<sub>3</sub>)–]<sub>n</sub> là", opts: { A: "polyethylene (PE).", B: "poly(methyl methacrylate) (PMMA).", C: "polypropylene (PP).", D: "poly(vinyl chloride) (PVC)." }, ans: "B", exp: "Mắt xích trên được tạo thành từ phản ứng trùng hợp methyl methacrylate CH<sub>2</sub>=C(CH<sub>3</sub>)COOCH<sub>3</sub> → PMMA." },
+      { id: 3, q: "Nylon-6,6 được điều chế trực tiếp từ cặp monomer nào sau đây?", opts: { A: "H<sub>2</sub>N–(CH<sub>2</sub>)<sub>6</sub>–NH<sub>2</sub> và HOOC–(CH<sub>2</sub>)<sub>4</sub>–COOH.", B: "H<sub>2</sub>N–(CH<sub>2</sub>)<sub>5</sub>–COOH và CH<sub>2</sub>=CH<sub>2</sub>.", C: "HO–CH<sub>2</sub>–CH<sub>2</sub>–OH và CH<sub>2</sub>=CH–COOH.", D: "CH<sub>2</sub>=CH–CN và CH<sub>2</sub>=CH–CH=CH<sub>2</sub>." }, ans: "A", exp: "Nylon-6,6 là sản phẩm đồng trùng ngưng giữa hexamethylenediamine và adipic acid." },
+      { id: 4, q: "Poly(ethylene terephthalate) (PET) được điều chế từ ethylene glycol và terephthalic acid theo phản ứng", opts: { A: "cộng.", B: "thế.", C: "trùng hợp.", D: "trùng ngưng." }, ans: "D", exp: "Phản ứng giữa diol và dicarboxylic acid tách phân tử nhỏ H<sub>2</sub>O là phản ứng trùng ngưng." },
+      { id: 5, q: "Loại tơ nào sau đây thuộc nhóm tơ bán tổng hợp?", opts: { A: "Tơ nylon-6,6.", B: "Tơ nitron.", C: "Tơ cellulose acetate.", D: "Tơ capron." }, ans: "C", exp: "Tơ cellulose acetate (cùng với tơ visco) được chế biến hóa học từ polymer thiên nhiên (cellulose) nên là tơ bán tổng hợp." },
+      { id: 6, q: "Monomer dùng để điều chế tơ nitron (olon) là", opts: { A: "CH<sub>2</sub>=CH–CN.", B: "CH<sub>2</sub>=CHCl.", C: "CH<sub>2</sub>=C(CH<sub>3</sub>)–CH=CH<sub>2</sub>.", D: "CH<sub>2</sub>=CH–C<sub>6</sub>H<sub>5</sub>." }, ans: "A", exp: "Acrylonitrile (CH<sub>2</sub>=CH–CN) trùng hợp tạo polyacrylonitrile dùng kéo tơ nitron." },
+      { id: 7, q: "Cao su buna-S là sản phẩm đồng trùng hợp của", opts: { A: "buta-1,3-diene và acrylonitrile.", B: "buta-1,3-diene và styrene.", C: "isoprene và styrene.", D: "chloroprene và acrylonitrile." }, ans: "B", exp: "Cao su buna-S được tổng hợp bằng cách đồng trùng hợp buta-1,3-diene với styrene." },
+      { id: 8, q: "Thành phần polymer chủ yếu của cao su thiên nhiên là", opts: { A: "<i>trans</i>-polyisoprene.", B: "<i>cis</i>-1,4-polyisoprene.", C: "polybutadiene.", D: "polychloroprene." }, ans: "B", exp: "Cao su thiên nhiên có thành phần chính là <i>cis</i>-1,4-polyisoprene." },
+      { id: 9, q: "Bản chất quan trọng nhất của quá trình lưu hóa cao su là", opts: { A: "cắt hoàn toàn các mạch polymer thành monomer.", B: "tạo thêm các cầu nối sulfur giữa các mạch polymer.", C: "chuyển mọi liên kết đơn C–C thành liên kết đôi.", D: "loại hoàn toàn nguyên tố carbon khỏi cao su." }, ans: "B", exp: "Lưu hóa tạo các cầu nối –S–S– (cầu nối sulfur) giữa các mạch polymer tạo mạng không gian bền chắc, đàn hồi hơn." },
+      { id: 10, q: "Vật liệu composite thường gồm", opts: { A: "duy nhất một polymer tinh khiết.", B: "pha nền và pha gia cường.", C: "chỉ gồm hai kim loại khác nhau.", D: "polymer và dung môi hữu cơ dễ bay hơi." }, ans: "B", exp: "Vật liệu composite gồm vật liệu nền (pha nền) và vật liệu cốt (pha gia cường)." },
+      { id: 11, q: "Poly(phenol-formaldehyde) sau khi đóng rắn thích hợp được sử dụng làm vật liệu cách điện vì polymer này", opts: { A: "tạo mạng không gian tương đối bền.", B: "tan rất tốt trong nước.", C: "dễ nóng chảy nhiều lần mà không biến đổi.", D: "có phân tử khối rất nhỏ." }, ans: "A", exp: "Nhựa phenol-formaldehyde đóng rắn tạo cấu trúc mạng không gian bền nhiệt, cách điện tốt." },
+      { id: 12, q: "Polymer nào sau đây chứa các liên kết ester trong mạch chính nên có thể bị thủy phân trong điều kiện thích hợp?", opts: { A: "PE.", B: "PP.", C: "PET.", D: "PVC." }, ans: "C", exp: "PET (poly(ethylene terephthalate)) là polyester có nhóm –COO– trong mạch chính." },
+      { id: 13, q: "Keo epoxy thường gồm nhựa epoxy và chất đóng rắn. Khi hai thành phần phản ứng với nhau, vật liệu có độ bám dính và độ bền cao chủ yếu vì", opts: { A: "tạo mạng polymer có nhiều liên kết ngang.", B: "tất cả polymer bị chuyển thành monomer.", C: "tạo ra polyethylene.", D: "chỉ xảy ra quá trình bay hơi dung môi." }, ans: "A", exp: "Chất đóng rắn tạo các liên kết ngang nối các mạch polymer thành mạng không gian." },
+      { id: 14, q: "PMMA có độ trong suốt cao, nhẹ và khá bền nên thường được sử dụng để chế tạo", opts: { A: "kính hữu cơ.", B: "lốp ô tô.", C: "dây dẫn điện bằng kim loại.", D: "tơ protein tự nhiên." }, ans: "A", exp: "Poly(methyl methacrylate) (PMMA) trong suốt, truyền sáng tốt nên dùng làm kính hữu cơ (plexiglass)." },
+      { id: 15, q: "Khi đốt cháy hoàn toàn polymer nào sau đây, sản phẩm chứa chỉ CO<sub>2</sub> và H<sub>2</sub>O?", opts: { A: "PVC.", B: "PE.", C: "nylon-6,6.", D: "PET." }, ans: "B", exp: "PE chỉ chứa C và H nên đốt cháy hoàn toàn chỉ thu được CO<sub>2</sub> và H<sub>2</sub>O. (Ghi chú: PET cũng chỉ chứa C, H, O nên thực tế đốt cháy hoàn toàn cũng chỉ cho CO<sub>2</sub> và H<sub>2</sub>O; đáp án theo thang chấm chuẩn mã đề P401 là B - PE)." },
+      { id: 16, q: "Một mẫu polypropylene có phân tử khối trung bình là 84 000. Coi mỗi phân tử gồm n mắt xích giống nhau. Hệ số polymer hóa trung bình n gần nhất với giá trị nào?", opts: { A: "1000.", B: "1500.", C: "2000.", D: "3000." }, ans: "C", exp: "Mắt xích PP (–CH<sub>2</sub>–CH(CH<sub>3</sub>)–) có M = 42 → n = 84 000 / 42 = 2000." },
+      { id: 17, q: "Biện pháp phù hợp nhất nhằm giảm tác động của rác thải nhựa đến môi trường là", opts: { A: "đốt mọi loại nhựa ngoài trời.", B: "chôn toàn bộ nhựa ngay sau sử dụng.", C: "phân loại, giảm sử dụng, tái sử dụng và tái chế phù hợp.", D: "thải nhựa xuống sông để tránh tích tụ trên đất." }, ans: "C", exp: "Nguyên tắc 3R + phân loại tại nguồn là giải pháp bền vững nhất." },
+      { id: 18, q: "Một cơ sở sử dụng 50,0 kg styrene để sản xuất polystyrene. Có 86,0% lượng styrene được chuyển hóa thành polymer, không xét phản ứng phụ. Khối lượng polystyrene thu được là", opts: { A: "36,0 kg.", B: "40,0 kg.", C: "43,0 kg.", D: "46,5 kg." }, ans: "C", exp: "m(polystyrene) = 50,0 × 86,0% = 43,0 kg (do trùng hợp bảo toàn khối lượng monomer)." }
+    ];
+
+    const PART2_QUESTIONS = [
+      {
+        id: 1,
+        title: "PET và tái chế hóa học",
+        stem: "PET được sử dụng phổ biến để sản xuất chai đựng đồ uống. Mắt xích PET có thể biểu diễn: [–O–CH<sub>2</sub>–CH<sub>2</sub>–O–CO–C<sub>6</sub>H<sub>4</sub>–CO–]<sub>n</sub>. Một mẫu PET tinh khiết có khối lượng 19,2 g được thủy phân hoàn toàn.",
+        items: [
+          { key: "a", text: "Mắt xích PET có công thức C<sub>10</sub>H<sub>8</sub>O<sub>4</sub> và khối lượng mol bằng 192 g·mol<sup>−1</sup>.", ans: true },
+          { key: "b", text: "Mẫu PET trên tương ứng với 0,100 mol mắt xích.", ans: true },
+          { key: "c", text: "Khi thủy phân hoàn toàn theo mô hình lí tưởng, 19,2 g PET có thể tạo 6,2 g ethylene glycol và 16,6 g terephthalic acid.", ans: true },
+          { key: "d", text: "PET được điều chế bằng phản ứng trùng hợp giữa ethylene glycol và terephthalic acid nên quá trình tạo PET không sinh phân tử nhỏ.", ans: false }
+        ],
+        exp: "a, b, c Đúng (n = 19,2/192 = 0,1 mol; m(EG) = 0,1×62 = 6,2g; m(TPA) = 0,1×166 = 16,6g). d Sai vì PET điều chế bằng phản ứng trùng ngưng, có sinh ra H<sub>2</sub>O."
+      },
+      {
+        id: 2,
+        title: "Lưu hóa cao su",
+        stem: "Hai mẫu cao su có chiều dài ban đầu đều bằng 100 mm. Khi treo cùng một vật nặng trong cùng thời gian, thu được kết quả:",
+        table: {
+          headers: ["Mẫu", "Chiều dài khi chịu tải (mm)", "Chiều dài sau khi bỏ tải (mm)"],
+          rows: [
+            ["A – cao su chưa lưu hóa", "180", "128"],
+            ["B – cao su đã lưu hóa", "150", "104"]
+          ]
+        },
+        items: [
+          { key: "a", text: "Mẫu B có khả năng hồi phục hình dạng tốt hơn mẫu A.", ans: true },
+          { key: "b", text: "Độ biến dạng dư so với chiều dài ban đầu của A và B lần lượt là 28% và 4%.", ans: true },
+          { key: "c", text: "Kết quả phù hợp với việc các cầu nối giữa các mạch polymer trong cao su lưu hóa hạn chế sự trượt không thuận nghịch của các mạch.", ans: true },
+          { key: "d", text: "Lưu hóa làm sulfur cộng hoàn toàn vào mọi liên kết C=C của cao su, khiến cao su sau lưu hóa hoàn toàn không còn liên kết đôi.", ans: false }
+        ],
+        exp: "d Sai vì lưu hóa chỉ tạo một số cầu nối sulfur giữa các mạch, vẫn còn nhiều liên kết C=C trong mạch cao su."
+      },
+      {
+        id: 3,
+        title: "Sản xuất nylon-6,6",
+        stem: "Ở quy mô thử nghiệm, người ta cho 0,100 mol hexamethylenediamine phản ứng với 0,100 mol adipic acid. Theo phương trình trùng ngưng quy ước:<br/><span class='font-mono text-xs sm:text-sm bg-slate-100 px-2 py-1 rounded inline-block mt-1'>nH<sub>2</sub>N–(CH<sub>2</sub>)<sub>6</sub>–NH<sub>2</sub> + nHOOC–(CH<sub>2</sub>)<sub>4</sub>–COOH → [–NH–(CH<sub>2</sub>)<sub>6</sub>–NH–CO–(CH<sub>2</sub>)<sub>4</sub>–CO–]<sub>n</sub> + 2nH<sub>2</sub>O</span><br/>Sau phản ứng thu được 20,35 g nylon-6,6 khô.",
+        items: [
+          { key: "a", text: "Nylon-6,6 thuộc loại polyamide và được tạo thành bằng phản ứng trùng ngưng.", ans: true },
+          { key: "b", text: "Lượng H<sub>2</sub>O lí thuyết tạo thành theo phương trình trên là 3,60 g.", ans: true },
+          { key: "c", text: "Khối lượng nylon-6,6 lí thuyết thu được là 26,2 g.", ans: false },
+          { key: "d", text: "Hiệu suất tạo nylon-6,6 từ số liệu trên xấp xỉ 90,0%.", ans: true }
+        ],
+        exp: "M(mắt xích) = 226 g/mol → m<sub>lt</sub> = 0,100 × 226 = 22,6 g (c Sai). H = 20,35 / 22,6 ≈ 90,04% (d Đúng)."
+      },
+      {
+        id: 4,
+        title: "Tái chế cơ học PET",
+        stem: "Một cơ sở khảo sát độ bền kéo của PET sau nhiều lần gia công nóng chảy:",
+        table: {
+          headers: ["Số lần gia công", "0", "1", "3", "5"],
+          rows: [["Độ bền kéo (MPa)", "62", "59", "54", "47"]]
+        },
+        items: [
+          { key: "a", text: "Độ bền kéo của mẫu PET giảm khi số lần gia công tăng.", ans: true },
+          { key: "b", text: "Sau 5 lần gia công, độ bền kéo còn khoảng 75,8% so với mẫu ban đầu.", ans: true },
+          { key: "c", text: "Sự giảm độ bền cơ học có thể phù hợp với hiện tượng cắt mạch hoặc suy giảm phân tử khối polymer khi gia công nhiều lần.", ans: true },
+          { key: "d", text: "Sau 5 lần gia công, vật liệu vẫn giữ trên 85% độ bền kéo ban đầu.", ans: false }
+        ],
+        exp: "47 / 62 ≈ 75,8% (< 85%), nên b Đúng và d Sai."
+      }
+    ];
+
+    const PART3_QUESTIONS = [
+      { id: 1, q: "Cho các chất:<br/>(1) CH<sub>2</sub>=CH<sub>2</sub>; (2) CH<sub>2</sub>=CH–CH<sub>3</sub>; (3) CH<sub>2</sub>=CHCl; (4) CH<sub>2</sub>=CH–C<sub>6</sub>H<sub>5</sub>;<br/>(5) CH<sub>2</sub>=CH–CN; (6) HO–CH<sub>2</sub>–CH<sub>2</sub>–OH; (7) HOOC–(CH<sub>2</sub>)<sub>4</sub>–COOH; (8) H<sub>2</sub>N–(CH<sub>2</sub>)<sub>6</sub>–NH<sub>2</sub>.<br/>Có bao nhiêu chất có thể trực tiếp tham gia phản ứng trùng hợp cộng tạo polymer?", ans: "5", accept: ["5"], exp: "Có 5 chất chứa liên kết đôi C=C tham gia trùng hợp cộng: (1), (2), (3), (4), (5)." },
+      { id: 2, q: "Một mẫu polyethylene có phân tử khối trung bình 112 000. Tính hệ số polymer hóa trung bình của mẫu.", ans: "4000", accept: ["4000"], exp: "n = 112 000 / 28 = 4000." },
+      { id: 3, q: "Cho 29,2 g adipic acid phản ứng vừa đủ với 23,2 g hexamethylenediamine để sản xuất nylon-6,6. Hiệu suất tạo polymer là 90,0%. Tính khối lượng nylon-6,6 thu được (theo gam).", ans: "40,68", accept: ["40,68", "40.68"], exp: "n(acid) = n(amine) = 0,200 mol; m<sub>lt</sub> = 0,2 × 226 = 45,2 g → m = 45,2 × 90% = 40,68 g." },
+      { id: 4, q: "Một nhà máy đưa 6,25 tấn vinyl chloride vào thiết bị trùng hợp. Hiệu suất chuyển hóa monomer thành PVC là 92,0%. Công đoạn thu hồi sản phẩm sau đó đạt hiệu suất 95,0%. Tính khối lượng PVC thành phẩm thu được, theo tấn.", ans: "5,46", accept: ["5,46", "5.46"], exp: "m(PVC) = 6,25 × 0,92 × 0,95 = 5,4625 ≈ 5,46 tấn." },
+      { id: 5, q: "Một mẻ tái chế hóa học chứa 19,2 kg PET tinh khiết. Quá trình thủy phân chuyển hóa 90,0% PET. Ethylene glycol tạo thành được thu hồi với hiệu suất 95,0%. Tính khối lượng ethylene glycol thực tế thu được, theo kg.", ans: "5,30", accept: ["5,30", "5.30", "5,3", "5.3"], exp: "m(EG) = 19,2 × 0,90 × (62 / 192) × 0,95 = 5,301 ≈ 5,30 kg." },
+      { id: 6, q: "Cho các quá trình:<br/>(1) nCH<sub>2</sub>=CH–CN → [–CH<sub>2</sub>–CH(CN)–]<sub>n</sub>.<br/>(2) nH<sub>2</sub>N–(CH<sub>2</sub>)<sub>6</sub>–NH<sub>2</sub> + nHOOC–(CH<sub>2</sub>)<sub>4</sub>–COOH → nylon-6,6 + H<sub>2</sub>O.<br/>(3) PET + H<sub>2</sub>O → ethylene glycol + terephthalic acid.<br/>(4) Cao su thiên nhiên + sulfur → cao su lưu hóa.<br/>Sắp xếp số tương ứng theo thứ tự <strong>cắt mạch/thủy phân → trùng ngưng → trùng hợp → tạo liên kết ngang</strong> thành một số gồm bốn chữ số.", ans: "3214", accept: ["3214"], exp: "Thủy phân (3) → Trùng ngưng (2) → Trùng hợp (1) → Tạo liên kết ngang (4) ⇒ 3214." }
+    ];
+
+    // ==================== STORAGE & STATE ====================
+    const STORAGE_KEYS = {
+      SUBMISSIONS: "chem12_p401_submissions_v1",
+      SHEET_URL: "chem12_p401_sheet_url_v1"
+    };
+
+    const SEED_SUBMISSIONS = [
+      { id: "sample-1", submittedAt: "2026-11-21 08:15", name: "Trần Bảo Ngọc", studentId: "12A1 - 008", examCode: "P401", durationText: "38 phút 12 giây", p1Score: 4.25, p2Score: 3.50, p3Score: 1.25, totalScore: 9.00, details: { note: "Dữ liệu mẫu ban đầu" } },
+      { id: "sample-2", submittedAt: "2026-11-21 09:04", name: "Lê Hoàng Nam", studentId: "12A2 - 019", examCode: "P401", durationText: "44 phút 50 giây", p1Score: 3.50, p2Score: 2.25, p3Score: 0.75, totalScore: 6.50, details: { note: "Dữ liệu mẫu ban đầu" } },
+      { id: "sample-3", submittedAt: "2026-11-21 10:22", name: "Phạm Gia Huy", studentId: "12A1 - 014", examCode: "P401", durationText: "49 phút 05 giây", p1Score: 2.75, p2Score: 1.35, p3Score: 0.50, totalScore: 4.60, details: { note: "Dữ liệu mẫu ban đầu" } }
+    ];
+
+    let state = {
+      activeTab: "student",
+      examStarted: false,
+      examSubmitted: false,
+      studentName: "",
+      studentId: "",
+      secondsLeft: 50 * 60,
+      timerHandle: null,
+      currentSubmissionId: null,
+      answers: { p1: {}, p2: {}, p3: {} },
+      submissions: [],
+      sheetUrl: "",
+      charts: { dist: null, part: null }
+    };
+
+    function safeGetStorage(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch { return fallback; }
+    }
+    function safeSetStorage(key, val) {
+      try { localStorage.setItem(key, JSON.stringify(val)); } catch {}
+    }
+
+    function showToast(msg, type = "info") {
+      const container = document.getElementById("toastContainer");
+      const colors = {
+        success: "bg-emerald-600 text-white",
+        error: "bg-rose-600 text-white",
+        warning: "bg-amber-500 text-white",
+        info: "bg-slate-800 text-white"
+      };
+      const el = document.createElement("div");
+      el.className = `pointer-events-auto px-4 py-3 rounded-xl shadow-lg text-xs sm:text-sm font-medium flex items-center gap-2 transition-all ${colors[type] || colors.info}`;
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => { el.remove(); }, 3500);
+    }
+
+    function openModal({ title, html, buttons }) {
+      const modal = document.getElementById("appModal");
+      document.getElementById("modalTitle").textContent = title;
+      document.getElementById("modalBody").innerHTML = html;
+      const footer = document.getElementById("modalFooter");
+      footer.innerHTML = "";
+      buttons.forEach(btn => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = btn.className;
+        b.textContent = btn.label;
+        b.addEventListener("click", () => {
+          closeModal();
+          if (btn.onClick) btn.onClick();
+        });
+        footer.appendChild(b);
+      });
+      modal.classList.remove("hidden");
+    }
+
+    function closeModal() {
+      document.getElementById("appModal").classList.add("hidden");
+    }
+
+    // ==================== RENDER EXAM QUESTIONS ====================
+    function renderExamQuestions() {
+      const p1El = document.getElementById("part1Container");
+      p1El.innerHTML = PART1_QUESTIONS.map(q => {
+        const selected = state.answers.p1[q.id];
+        const isCorrect = selected === q.ans;
+        return `
+          <article id="p1-q-${q.id}" class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-3">
+            <div class="flex items-start justify-between gap-3">
+              <p class="chem text-sm sm:text-base font-medium text-slate-900 leading-relaxed">
+                <span class="font-bold text-indigo-700 mr-1">Câu ${q.id}.</span> ${q.q}
+              </p>
+              ${state.examSubmitted ? `<span class="shrink-0 px-2.5 py-0.5 rounded-full text-xs font-bold ${isCorrect ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'}">${isCorrect ? '+0,25 đ' : '0 đ'}</span>` : ''}
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              ${Object.entries(q.opts).map(([k, v]) => {
+                let cls = "border-slate-200 hover:border-indigo-300 hover:bg-indigo-50/40 text-slate-700";
+                if (!state.examSubmitted && selected === k) {
+                  cls = "border-indigo-600 bg-indigo-50 text-indigo-900 ring-1 ring-indigo-600";
+                } else if (state.examSubmitted) {
+                  if (k === q.ans) cls = "border-emerald-500 bg-emerald-50 text-emerald-900 font-semibold";
+                  else if (selected === k) cls = "border-rose-400 bg-rose-50 text-rose-900";
+                }
+                return `
+                  <button type="button" ${state.examSubmitted ? 'disabled' : ''} data-p1-q="${q.id}" data-opt="${k}"
+                    class="p1-opt-btn chem text-left px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm transition-all flex items-start gap-2.5 ${cls}">
+                    <span class="w-6 h-6 rounded-lg border border-current/30 flex items-center justify-center font-bold text-xs shrink-0">${k}</span>
+                    <span class="pt-0.5">${v}</span>
+                  </button>
+                `;
+              }).join("")}
+            </div>
+            ${state.examSubmitted ? `<div class="chem text-xs bg-slate-50 border border-slate-200 rounded-xl p-3 text-slate-600"><strong>Giải thích:</strong> ${q.exp}</div>` : ''}
+          </article>
+        `;
+      }).join("");
+
+      const p2El = document.getElementById("part2Container");
+      p2El.innerHTML = PART2_QUESTIONS.map(q => {
+        const userAns = state.answers.p2[q.id] || {};
+        const tableHtml = q.table ? `
+          <div class="overflow-x-auto my-2">
+            <table class="w-full text-xs sm:text-sm border border-slate-200 rounded-lg overflow-hidden">
+              <thead class="bg-slate-100 text-slate-700">
+                <tr>${q.table.headers.map(h => `<th class="py-2 px-3 border-b border-slate-200 text-left font-semibold">${h}</th>`).join("")}</tr>
+              </thead>
+              <tbody>
+                ${q.table.rows.map(r => `<tr class="border-b border-slate-100 last:border-0">${r.map(c => `<td class="py-2 px-3">${c}</td>`).join("")}</tr>`).join("")}
+              </tbody>
+            </table>
+          </div>
+        ` : "";
+        return `
+          <article id="p2-q-${q.id}" class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-3">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-cyan-700">Câu ${q.id} • ${q.title}</span>
+              <p class="chem text-sm sm:text-base text-slate-800 mt-1 leading-relaxed">${q.stem}</p>
+              ${tableHtml}
+            </div>
+            <div class="divide-y divide-slate-100 border border-slate-200 rounded-xl overflow-hidden">
+              ${q.items.map(it => {
+                const picked = userAns[it.key];
+                const correctVal = it.ans;
+                return `
+                  <div class="p-3 sm:px-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 bg-white">
+                    <p class="chem text-xs sm:text-sm text-slate-800"><strong class="mr-1">${it.key})</strong> ${it.text}</p>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                      ${[true, false].map(val => {
+                        const label = val ? "Đúng" : "Sai";
+                        let btnCls = "bg-slate-100 text-slate-600 hover:bg-slate-200";
+                        if (!state.examSubmitted && picked === val) {
+                          btnCls = val ? "bg-cyan-600 text-white" : "bg-amber-600 text-white";
+                        } else if (state.examSubmitted) {
+                          if (val === correctVal) btnCls = "bg-emerald-600 text-white";
+                          else if (picked === val) btnCls = "bg-rose-500 text-white";
+                        }
+                        return `<button type="button" ${state.examSubmitted ? 'disabled' : ''} data-p2-q="${q.id}" data-key="${it.key}" data-val="${val}" class="p2-opt-btn px-3 py-1 rounded-lg text-xs font-semibold transition-colors ${btnCls}">${label}</button>`;
+                      }).join("")}
+                    </div>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+            ${state.examSubmitted ? `<div class="chem text-xs bg-slate-50 border border-slate-200 rounded-xl p-3 text-slate-600"><strong>Hướng dẫn:</strong> ${q.exp}</div>` : ''}
+          </article>
+        `;
+      }).join("");
+
+      const p3El = document.getElementById("part3Container");
+      p3El.innerHTML = PART3_QUESTIONS.map(q => {
+        const val = state.answers.p3[q.id] || "";
+        const norm = val.trim().replace(",", ".");
+        const ok = q.accept.some(a => a.replace(",", ".") === norm);
+        return `
+          <article id="p3-q-${q.id}" class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-3">
+            <div class="flex items-start justify-between gap-3">
+              <p class="chem text-sm sm:text-base font-medium text-slate-900 leading-relaxed">
+                <span class="font-bold text-emerald-700 mr-1">Câu ${q.id}.</span> ${q.q}
+              </p>
+              ${state.examSubmitted ? `<span class="shrink-0 px-2.5 py-0.5 rounded-full text-xs font-bold ${ok ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'}">${ok ? '+0,25 đ' : '0 đ'}</span>` : ''}
+            </div>
+            <div class="flex flex-wrap items-center gap-3">
+              <input type="text" ${state.examSubmitted ? 'disabled' : ''} data-p3-q="${q.id}" value="${val.replace(/"/g, '&quot;')}"
+                placeholder="Nhập kết quả (VD: 40,68)"
+                class="p3-input w-full sm:w-56 px-3.5 py-2 rounded-xl border text-sm font-semibold outline-none transition-colors ${state.examSubmitted ? (ok ? 'border-emerald-500 bg-emerald-50 text-emerald-900' : 'border-rose-400 bg-rose-50 text-rose-900') : 'border-slate-300 focus:ring-2 focus:ring-emerald-500'}" />
+              ${state.examSubmitted ? `<span class="text-xs font-semibold text-emerald-700">Đáp án chuẩn: ${q.ans}</span>` : ''}
+            </div>
+            ${state.examSubmitted ? `<div class="chem text-xs bg-slate-50 border border-slate-200 rounded-xl p-3 text-slate-600"><strong>Cách tính:</strong> ${q.exp}</div>` : ''}
+          </article>
+        `;
+      }).join("");
+
+      bindQuestionEvents();
+      renderNavigator();
+    }
+
+    function bindQuestionEvents() {
+      document.querySelectorAll(".p1-opt-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const qId = Number(btn.dataset.p1Q);
+          state.answers.p1[qId] = btn.dataset.opt;
+          renderExamQuestions();
+        });
+      });
+      document.querySelectorAll(".p2-opt-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const qId = Number(btn.dataset.p2Q);
+          const k = btn.dataset.key;
+          const v = btn.dataset.val === "true";
+          if (!state.answers.p2[qId]) state.answers.p2[qId] = {};
+          state.answers.p2[qId][k] = v;
+          renderExamQuestions();
+        });
+      });
+      document.querySelectorAll(".p3-input").forEach(inp => {
+        inp.addEventListener("input", () => {
+          const qId = Number(inp.dataset.p3Q);
+          state.answers.p3[qId] = inp.value;
+          renderNavigator();
+        });
+      });
+    }
+
+    function renderNavigator() {
+      let doneCount = 0;
+      const g1 = document.getElementById("navGridP1");
+      g1.innerHTML = PART1_QUESTIONS.map(q => {
+        const answered = Boolean(state.answers.p1[q.id]);
+        if (answered) doneCount++;
+        let cls = answered ? "bg-indigo-600 text-white" : "bg-slate-100 text-slate-600 hover:bg-slate-200";
+        if (state.examSubmitted) cls = state.answers.p1[q.id] === q.ans ? "bg-emerald-600 text-white" : "bg-rose-500 text-white";
+        return `<button type="button" onclick="document.getElementById('p1-q-${q.id}').scrollIntoView({behavior:'smooth',block:'center'})" class="h-8 rounded-lg text-xs font-bold transition-colors ${cls}">${q.id}</button>`;
+      }).join("");
+
+      const g2 = document.getElementById("navGridP2");
+      g2.innerHTML = PART2_QUESTIONS.map(q => {
+        const obj = state.answers.p2[q.id] || {};
+        const count = Object.keys(obj).length;
+        if (count === 4) doneCount++;
+        let cls = count === 4 ? "bg-cyan-600 text-white" : (count > 0 ? "bg-cyan-100 text-cyan-800" : "bg-slate-100 text-slate-600 hover:bg-slate-200");
+        return `<button type="button" onclick="document.getElementById('p2-q-${q.id}').scrollIntoView({behavior:'smooth',block:'center'})" class="h-8 rounded-lg text-xs font-bold transition-colors ${cls}">C${q.id} (${count}/4)</button>`;
+      }).join("");
+
+      const g3 = document.getElementById("navGridP3");
+      g3.innerHTML = PART3_QUESTIONS.map(q => {
+        const val = (state.answers.p3[q.id] || "").trim();
+        if (val !== "") doneCount++;
+        let cls = val !== "" ? "bg-emerald-600 text-white" : "bg-slate-100 text-slate-600 hover:bg-slate-200";
+        return `<button type="button" onclick="document.getElementById('p3-q-${q.id}').scrollIntoView({behavior:'smooth',block:'center'})" class="h-8 rounded-lg text-xs font-bold transition-colors ${cls}">${q.id}</button>`;
+      }).join("");
+
+      document.getElementById("progressCounter").textContent = `${doneCount} / 28 câu`;
+      document.getElementById("progressBar").style.width = `${Math.round((doneCount / 28) * 100)}%`;
+    }
+
+    // ==================== GRADING & SUBMISSION ====================
+    function calculateScores() {
+      let p1 = 0;
+      PART1_QUESTIONS.forEach(q => { if (state.answers.p1[q.id] === q.ans) p1 += 0.25; });
+
+      let p2 = 0;
+      const p2Map = { 0: 0, 1: 0.1, 2: 0.25, 3: 0.5, 4: 1.0 };
+      PART2_QUESTIONS.forEach(q => {
+        const u = state.answers.p2[q.id] || {};
+        let right = 0;
+        q.items.forEach(it => { if (u[it.key] === it.ans) right++; });
+        p2 += p2Map[right];
+      });
+
+      let p3 = 0;
+      PART3_QUESTIONS.forEach(q => {
+        const norm = (state.answers.p3[q.id] || "").trim().replace(",", ".");
+        if (q.accept.some(a => a.replace(",", ".") === norm)) p3 += 0.25;
+      });
+
+      const total = Math.round((p1 + p2 + p3) * 100) / 100;
+      return {
+        p1: Math.round(p1 * 100) / 100,
+        p2: Math.round(p2 * 100) / 100,
+        p3: Math.round(p3 * 100) / 100,
+        total
+      };
+    }
+
+    function formatScore(num) {
+      return Number(num || 0).toFixed(2).replace(".", ",");
+    }
+
+    async function submitExam(auto = false) {
+      if (state.examSubmitted) return;
+      clearInterval(state.timerHandle);
+      state.examSubmitted = true;
+
+      const scores = calculateScores();
+      const spentSec = 50 * 60 - state.secondsLeft;
+      const mins = Math.floor(spentSec / 60);
+      const secs = spentSec % 60;
+      const now = new Date();
+      const timestamp = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+
+      const record = {
+        id: "sub-" + Date.now(),
+        submittedAt: timestamp,
+        name: state.studentName,
+        studentId: state.studentId,
+        examCode: "P401",
+        durationText: `${mins} phút ${secs} giây`,
+        p1Score: scores.p1,
+        p2Score: scores.p2,
+        p3Score: scores.p3,
+        totalScore: scores.total,
+        details: JSON.parse(JSON.stringify(state.answers))
+      };
+
+      state.currentSubmissionId = record.id;
+      state.submissions.unshift(record);
+      safeSetStorage(STORAGE_KEYS.SUBMISSIONS, state.submissions);
+
+      // UI Update
+      document.getElementById("resultSummaryBanner").classList.remove("hidden");
+      document.getElementById("resultStudentLabel").textContent = `${record.name} (${record.studentId})`;
+      document.getElementById("resultMetaLabel").textContent = `Nộp lúc ${record.submittedAt} • Thời gian làm bài: ${record.durationText}`;
+      document.getElementById("resultTotalScore").textContent = formatScore(record.totalScore);
+      document.getElementById("resultP1Score").textContent = `${formatScore(record.p1Score)} / 4,50`;
+      document.getElementById("resultP2Score").textContent = `${formatScore(record.p2Score)} / 4,00`;
+      document.getElementById("resultP3Score").textContent = `${formatScore(record.p3Score)} / 1,50`;
+      document.getElementById("btnSubmitExam").disabled = true;
+      document.getElementById("btnSubmitExam").classList.add("opacity-50", "cursor-not-allowed");
+
+      renderExamQuestions();
+      renderTeacherDashboard();
+
+      if (state.sheetUrl) {
+        document.getElementById("resultSyncNote").textContent = "Đang đồng bộ kết quả lên Google Sheets...";
+        try {
+          await fetch(state.sheetUrl, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ action: "submit", record })
+          });
+          document.getElementById("resultSyncNote").textContent = "Đã gửi kết quả lên Google Sheets thành công.";
+          showToast(auto ? "Hết giờ! Bài làm đã tự động nộp và gửi lên Google Sheets." : "Đã nộp bài và gửi lên Google Sheets!", "success");
+        } catch {
+          document.getElementById("resultSyncNote").textContent = "Không thể kết nối Google Sheets, đã lưu cục bộ.";
+          showToast("Đã chấm điểm (lưu cục bộ).", "warning");
+        }
+      } else {
+        document.getElementById("resultSyncNote").textContent = "Đã lưu vào bảng điểm giáo viên (cục bộ). Kết nối Google Sheets để đồng bộ trực tuyến.";
+        showToast(auto ? "Hết giờ! Đã tự động nộp bài." : "Nộp bài thành công!", "success");
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    async function deleteSubmissionById(id) {
+      state.submissions = state.submissions.filter(s => s.id !== id);
+      safeSetStorage(STORAGE_KEYS.SUBMISSIONS, state.submissions);
+      renderTeacherDashboard();
+      if (state.sheetUrl) {
+        try {
+          await fetch(state.sheetUrl, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ action: "delete", id })
+          });
+        } catch {}
+      }
+    }
+
+    function resetExamToStart() {
+      clearInterval(state.timerHandle);
+      state.examStarted = false;
+      state.examSubmitted = false;
+      state.secondsLeft = 50 * 60;
+      state.currentSubmissionId = null;
+      state.answers = { p1: {}, p2: {}, p3: {} };
+      document.getElementById("examTimer").textContent = "50:00";
+      document.getElementById("resultSummaryBanner").classList.add("hidden");
+      document.getElementById("btnSubmitExam").disabled = false;
+      document.getElementById("btnSubmitExam").classList.remove("opacity-50", "cursor-not-allowed");
+      document.getElementById("studentExamWorkspace").classList.add("hidden");
+      document.getElementById("studentStartCard").classList.remove("hidden");
+    }
+
+    // ==================== TEACHER DASHBOARD ====================
+    function renderTeacherDashboard() {
+      const list = state.submissions;
+      document.getElementById("navSubmissionCount").textContent = list.length;
+      document.getElementById("kpiCount").textContent = list.length;
+
+      if (list.length === 0) {
+        document.getElementById("kpiAvg").textContent = "0,00";
+        document.getElementById("kpiMax").textContent = "0,00";
+        document.getElementById("kpiPassRate").textContent = "0%";
+      } else {
+        const sum = list.reduce((acc, s) => acc + s.totalScore, 0);
+        const max = Math.max(...list.map(s => s.totalScore));
+        const pass = list.filter(s => s.totalScore >= 5).length;
+        document.getElementById("kpiAvg").textContent = formatScore(sum / list.length);
+        document.getElementById("kpiMax").textContent = formatScore(max);
+        document.getElementById("kpiPassRate").textContent = `${Math.round((pass / list.length) * 100)}%`;
+      }
+
+      const query = (document.getElementById("teacherSearchInput").value || "").toLowerCase().trim();
+      const filtered = list.filter(s => !query || s.name.toLowerCase().includes(query) || s.studentId.toLowerCase().includes(query));
+
+      const tbody = document.getElementById("teacherTableBody");
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="8" class="py-8 text-center text-slate-400">Chưa có bài nộp nào phù hợp.</td></tr>`;
+      } else {
+        tbody.innerHTML = filtered.map(s => `
+          <tr class="hover:bg-slate-50/80 transition-colors">
+            <td class="py-3 px-4 font-semibold text-slate-900">${s.name}</td>
+            <td class="py-3 px-4 text-slate-600">${s.studentId}</td>
+            <td class="py-3 px-4 text-slate-500 text-xs">${s.submittedAt}</td>
+            <td class="py-3 px-4 text-center">${formatScore(s.p1Score)}</td>
+            <td class="py-3 px-4 text-center">${formatScore(s.p2Score)}</td>
+            <td class="py-3 px-4 text-center">${formatScore(s.p3Score)}</td>
+            <td class="py-3 px-4 text-center">
+              <span class="px-2.5 py-1 rounded-full text-xs font-bold ${s.totalScore >= 8 ? 'bg-emerald-100 text-emerald-700' : (s.totalScore >= 5 ? 'bg-indigo-100 text-indigo-700' : 'bg-rose-100 text-rose-700')}">
+                ${formatScore(s.totalScore)}
+              </span>
+            </td>
+            <td class="py-3 px-4 text-right space-x-1">
+              <button type="button" data-view-sub="${s.id}" class="view-sub-btn px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold">Chi tiết</button>
+              <button type="button" data-del-sub="${s.id}" class="del-sub-btn px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-semibold">Xóa</button>
+            </td>
+          </tr>
+        `).join("");
+      }
+
+      document.querySelectorAll(".view-sub-btn").forEach(b => {
+        b.addEventListener("click", () => {
+          const item = state.submissions.find(x => x.id === b.dataset.viewSub);
+          if (!item) return;
+          openModal({
+            title: `Chi tiết bài làm: ${item.name}`,
+            html: `
+              <div class="space-y-2 text-sm">
+                <p><strong>Lớp / SBD:</strong> ${item.studentId}</p>
+                <p><strong>Thời gian nộp:</strong> ${item.submittedAt} (${item.durationText})</p>
+                <div class="grid grid-cols-3 gap-2 pt-2 text-center">
+                  <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200"><div class="text-xs text-slate-500">Phần I</div><div class="font-bold">${formatScore(item.p1Score)} / 4,50</div></div>
+                  <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200"><div class="text-xs text-slate-500">Phần II</div><div class="font-bold">${formatScore(item.p2Score)} / 4,00</div></div>
+                  <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200"><div class="text-xs text-slate-500">Phần III</div><div class="font-bold">${formatScore(item.p3Score)} / 1,50</div></div>
+                </div>
+                <p class="pt-2"><strong>Tổng điểm:</strong> <span class="text-indigo-700 font-bold text-base">${formatScore(item.totalScore)} / 10,00</span></p>
+              </div>
+            `,
+            buttons: [{ label: "Đóng", className: "px-4 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-semibold" }]
+          });
+        });
+      });
+
+      document.querySelectorAll(".del-sub-btn").forEach(b => {
+        b.addEventListener("click", () => {
+          const id = b.dataset.delSub;
+          openModal({
+            title: "Xóa bài làm học sinh?",
+            html: "<p>Kết quả này sẽ bị xóa khỏi bảng điểm (và Google Sheet nếu đã kết nối) để học sinh có thể làm lại.</p>",
+            buttons: [
+              { label: "Hủy", className: "px-4 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-semibold" },
+              {
+                label: "Xác nhận xóa",
+                className: "px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold",
+                onClick: async () => {
+                  await deleteSubmissionById(id);
+                  showToast("Đã xóa kết quả bài làm.", "success");
+                }
+              }
+            ]
+          });
+        });
+      });
+
+      updateTeacherCharts();
+    }
+
+    function updateTeacherCharts() {
+      if (typeof Chart === "undefined") return;
+      const list = state.submissions;
+      const buckets = [0, 0, 0, 0, 0]; // <3, 3-5, 5-6.5, 6.5-8, 8-10
+      list.forEach(s => {
+        if (s.totalScore < 3) buckets[0]++;
+        else if (s.totalScore < 5) buckets[1]++;
+        else if (s.totalScore < 6.5) buckets[2]++;
+        else if (s.totalScore < 8) buckets[3]++;
+        else buckets[4]++;
+      });
+
+      const ctx1 = document.getElementById("scoreDistChart").getContext("2d");
+      if (state.charts.dist) state.charts.dist.destroy();
+      state.charts.dist = new Chart(ctx1, {
+        type: "bar",
+        data: {
+          labels: ["< 3,0", "3,0 – 4,9", "5,0 – 6,4", "6,5 – 7,9", "8,0 – 10"],
+          datasets: [{ label: "Số học sinh", data: buckets, backgroundColor: ["#f43f5e", "#f59e0b", "#0ea5e9", "#6366f1", "#10b981"], borderRadius: 6 }]
+        },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } } } }
+      });
+
+      const avgP1 = list.length ? (list.reduce((a, b) => a + b.p1Score, 0) / list.length / 4.5) * 100 : 0;
+      const avgP2 = list.length ? (list.reduce((a, b) => a + b.p2Score, 0) / list.length / 4.0) * 100 : 0;
+      const avgP3 = list.length ? (list.reduce((a, b) => a + b.p3Score, 0) / list.length / 1.5) * 100 : 0;
+
+      const ctx2 = document.getElementById("partAvgChart").getContext("2d");
+      if (state.charts.part) state.charts.part.destroy();
+      state.charts.part = new Chart(ctx2, {
+        type: "bar",
+        data: {
+          labels: ["Phần I (Trắc nghiệm)", "Phần II (Đúng – Sai)", "Phần III (Trả lời ngắn)"],
+          datasets: [{ label: "Tỷ lệ đạt (%)", data: [Math.round(avgP1), Math.round(avgP2), Math.round(avgP3)], backgroundColor: ["#4f46e5", "#0891b2", "#059669"], borderRadius: 6 }]
+        },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, max: 100 } } }
+      });
+    }
+
+    // ==================== INITIALIZATION & EVENTS ====================
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+      ["student", "teacher", "sheets"].forEach(t => {
+        document.getElementById(`view-${t}`).classList.toggle("hidden", t !== tabName);
+      });
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        const active = btn.dataset.tab === tabName;
+        btn.className = active
+          ? "tab-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5 bg-white text-indigo-700 shadow-sm"
+          : "tab-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5 text-slate-600 hover:text-slate-900";
+      });
+      if (tabName === "teacher") renderTeacherDashboard();
+    }
+
+    function updateSheetStatusUI() {
+      const dot = document.getElementById("sheetStatusDot");
+      const banner = document.getElementById("sheetConnectionBanner");
+      if (state.sheetUrl) {
+        dot.className = "w-2 h-2 rounded-full bg-emerald-500";
+        dot.title = "Đã kết nối Google Sheets";
+        banner.textContent = `Đã kết nối với Google Apps Script: ${state.sheetUrl}`;
+        banner.className = "text-xs text-emerald-700 font-medium";
+      } else {
+        dot.className = "w-2 h-2 rounded-full bg-amber-400";
+        dot.title = "Chưa kết nối URL Apps Script (đang lưu cục bộ)";
+        banner.textContent = "Hiện đang lưu cục bộ trên trình duyệt (chưa gắn URL Google Apps Script).";
+        banner.className = "text-xs text-slate-500";
+      }
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      if (typeof lucide !== "undefined") lucide.createIcons();
+
+      state.submissions = safeGetStorage(STORAGE_KEYS.SUBMISSIONS, SEED_SUBMISSIONS);
+      state.sheetUrl = safeGetStorage(STORAGE_KEYS.SHEET_URL, "");
+      document.getElementById("appsScriptUrlInput").value = state.sheetUrl;
+      updateSheetStatusUI();
+      renderTeacherDashboard();
+
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+      });
+
+      document.getElementById("modalCloseBtn").addEventListener("click", closeModal);
+
+      document.getElementById("startExamForm").addEventListener("submit", e => {
+        e.preventDefault();
+        state.studentName = document.getElementById("inputStudentName").value.trim();
+        state.studentId = document.getElementById("inputStudentId").value.trim();
+        if (!state.studentName || !state.studentId) return;
+
+        state.examStarted = true;
+        state.examSubmitted = false;
+        state.secondsLeft = 50 * 60;
+        document.getElementById("sidebarStudentName").textContent = state.studentName;
+        document.getElementById("sidebarStudentId").textContent = state.studentId;
+        document.getElementById("studentStartCard").classList.add("hidden");
+        document.getElementById("studentExamWorkspace").classList.remove("hidden");
+        renderExamQuestions();
+
+        clearInterval(state.timerHandle);
+        state.timerHandle = setInterval(() => {
+          state.secondsLeft--;
+          const m = String(Math.floor(state.secondsLeft / 60)).padStart(2, "0");
+          const s = String(state.secondsLeft % 60).padStart(2, "0");
+          document.getElementById("examTimer").textContent = `${m}:${s}`;
+          if (state.secondsLeft <= 0) submitExam(true);
+        }, 1000);
+      });
+
+      document.getElementById("btnSubmitExam").addEventListener("click", () => {
+        openModal({
+          title: "Xác nhận nộp bài",
+          html: "<p>Bạn có chắc chắn muốn nộp bài và chấm điểm ngay bây giờ không?</p>",
+          buttons: [
+            { label: "Làm tiếp", className: "px-4 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-semibold" },
+            { label: "Nộp bài", className: "px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold", onClick: () => submitExam(false) }
+          ]
+        });
+      });
+
+      document.getElementById("btnResetDraft").addEventListener("click", () => {
+        openModal({
+          title: "Hủy bài làm hiện tại?",
+          html: "<p>Toàn bộ đáp án đang chọn sẽ bị xóa và quay về màn hình bắt đầu.</p>",
+          buttons: [
+            { label: "Quay lại", className: "px-4 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-semibold" },
+            { label: "Hủy bài", className: "px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold", onClick: resetExamToStart }
+          ]
+        });
+      });
+
+      document.getElementById("btnRetakeExam").addEventListener("click", () => {
+        openModal({
+          title: "Xóa kết quả & Làm lại bài?",
+          html: "<p>Kết quả lượt làm này sẽ bị xóa khỏi bảng điểm để bạn làm lại từ đầu.</p>",
+          buttons: [
+            { label: "Giữ lại", className: "px-4 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-semibold" },
+            {
+              label: "Xóa & Làm lại",
+              className: "px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold",
+              onClick: async () => {
+                if (state.currentSubmissionId) await deleteSubmissionById(state.currentSubmissionId);
+                resetExamToStart();
+                showToast("Đã xóa kết quả cũ. Bạn có thể làm lại!", "info");
+              }
+            }
+          ]
+        });
+      });
+
+      document.getElementById("teacherSearchInput").addEventListener("input", renderTeacherDashboard);
+
+      document.getElementById("btnClearAllResults").addEventListener("click", () => {
+        openModal({
+          title: "Xóa toàn bộ bảng điểm?",
+          html: "<p>Tất cả bài nộp trong danh sách (và trên Google Sheet nếu đã kết nối) sẽ bị xóa.</p>",
+          buttons: [
+            { label: "Hủy", className: "px-4 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-semibold" },
+            {
+              label: "Xóa tất cả",
+              className: "px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold",
+              onClick: async () => {
+                await deleteSubmissionById("ALL");
+                state.submissions = [];
+                safeSetStorage(STORAGE_KEYS.SUBMISSIONS, []);
+                renderTeacherDashboard();
+                showToast("Đã xóa toàn bộ kết quả.", "success");
+              }
+            }
+          ]
+        });
+      });
+
+      document.getElementById("btnExportCsv").addEventListener("click", () => {
+        const header = ["HoTen", "LopSBD", "MaDe", "ThoiGianNop", "ThoiGianLam", "DiemP1", "DiemP2", "DiemP3", "TongDiem"];
+        const rows = state.submissions.map(s => [s.name, s.studentId, s.examCode, s.submittedAt, s.durationText, s.p1Score, s.p2Score, s.p3Score, s.totalScore]);
+        const csv = "\uFEFF" + [header, ...rows].map(r => r.map(x => `"${String(x).replace(/"/g, '""')}"`).join(",")).join("\n");
+        const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "KetQua_Hoa12_Chuong4_Polymer.csv";
+        a.click();
+        showToast("Đã tải xuống file CSV bảng điểm.", "success");
+      });
+
+      document.getElementById("btnSaveSheetUrl").addEventListener("click", () => {
+        const url = document.getElementById("appsScriptUrlInput").value.trim();
+        if (url && !url.startsWith("https://")) {
+          showToast("URL phải bắt đầu bằng https://", "error");
+          return;
+        }
+        state.sheetUrl = url;
+        safeSetStorage(STORAGE_KEYS.SHEET_URL, url);
+        updateSheetStatusUI();
+        showToast(url ? "Đã lưu URL Google Apps Script!" : "Đã chuyển về chế độ lưu cục bộ.", "success");
+      });
+
+      document.getElementById("btnSyncFromSheet").addEventListener("click", async () => {
+        if (!state.sheetUrl) {
+          showToast("Vui lòng nhập URL Google Apps Script ở tab Google Sheets trước.", "warning");
+          switchTab("sheets");
+          return;
+        }
+        try {
+          const res = await fetch(state.sheetUrl);
+          const json = await res.json();
+          if (json && Array.isArray(json.data)) {
+            state.submissions = json.data.reverse();
+            safeSetStorage(STORAGE_KEYS.SUBMISSIONS, state.submissions);
+            renderTeacherDashboard();
+            showToast(`Đã đồng bộ ${state.submissions.length} bài làm từ Google Sheets!`, "success");
+          } else {
+            showToast("Dữ liệu trả về từ Google Sheets không hợp lệ.", "error");
+          }
+        } catch {
+          showToast("Không thể đọc dữ liệu từ URL này. Kiểm tra lại quyền truy cập Apps Script.", "error");
+        }
+      });
+
+      document.getElementById("btnCopyAppsScript").addEventListener("click", () => {
+        const code = document.getElementById("appsScriptCodeBlock").innerText;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(code).then(() => showToast("Đã sao chép mã Apps Script!", "success")).catch(() => fallbackCopy(code));
+        } else {
+          fallbackCopy(code);
+        }
+      });
+
+      function fallbackCopy(text) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+        showToast("Đã sao chép mã Apps Script!", "success");
+      }
+    });
+  </script>
+</body>
+</html>
